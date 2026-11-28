@@ -180,3 +180,13 @@ With no upstream source present, the build downloads the pinned WinUtil commit f
 ## Licence and credits
 
 MIT (see `LICENSE`). WinUtil itself is MIT-licensed by Chris Titus Tech and contributors; this repo's designs and build script are MIT by Sean Shaffer. Upstream code is **not** copied into this repo — the build fetches it at the pinned commit, and the built scripts in `dist/` are that upstream code plus a theme, so their licence is the upstream MIT licence, included in `LICENSE` for completeness.
+
+## Inspect designs offline
+
+    pwsh -NoProfile -File .\Get-Design.ps1
+    pwsh -NoProfile -File .\Get-Design.ps1 -Name pro-console
+
+The first command lists bundled designs as JSON. The second returns the
+exact colors and shared settings from one design file. Neither command
+downloads or runs WinUtil, needs administrator access, or changes settings.
+Use the existing browser or Windows previews to see how a design looks.
