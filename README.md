@@ -2,10 +2,43 @@
 
 Try different looks for Chris Titus Tech’s WinUtil. The underlying Windows tools are still WinUtil’s.
 
+**On this page:** [Start here](#start-here) · [Screenshots](#screenshots) · [Guide](#help-and-reference)
+
+## Start here
+
 Preview the themes before running a launcher. The upstream Windows tool and its network requirements still apply.
 
+## Screenshots
+
+![WinUtil with the Fluent Dark theme](docs/previews/fluent-dark.png)
+
+Theme preview. WinUtil is the original upstream app.
+
 <details>
-<summary>Full guide and reference</summary>
+<summary>More screenshots</summary>
+
+![WinUtil-Redesigns: accessible large](docs/previews/accessible-large.png)
+
+![WinUtil-Redesigns: compact expert](docs/previews/compact-expert.png)
+
+![WinUtil-Redesigns: fluent light](docs/previews/fluent-light.png)
+
+![WinUtil-Redesigns: high contrast](docs/previews/high-contrast.png)
+
+![WinUtil-Redesigns: midnight](docs/previews/midnight.png)
+
+![WinUtil-Redesigns: original](docs/previews/original.png)
+
+![WinUtil-Redesigns: pro console](docs/previews/pro-console.png)
+
+![WinUtil-Redesigns: terminal](docs/previews/terminal.png)
+
+</details>
+
+## Help and reference
+
+<details>
+<summary>Usage and troubleshooting</summary>
 
 ## TL;DR
 
@@ -167,6 +200,25 @@ Five of the ten mockups change the **layout**, not just the look — a left-hand
 
 The launch themes are tuned to make that limitation as small as it can honestly be: the Fluent designs size the tab row up into something that reads as a navigation bar and widen the description tooltips (460, or 500 in Accessible Large) so the plain-English explanation for every tweak actually fits — most of the explorer spec's value, inside the current layout; Compact Expert makes the search bar the dominant element, as the search-first design intends; Midnight sizes the Updates and Config buttons toward the dashboard's card actions; Accessible Large pushes every target size the theme exposes. What remains genuinely layout-only is listed, spec by spec, in `docs/layout-designs.md`.
 
+## Licence and credits
+
+MIT (see `LICENSE`). WinUtil itself is MIT-licensed by Chris Titus Tech and contributors; this repo's designs and build script are MIT by Sean Shaffer. Upstream code is **not** copied into this repo — the build fetches it at the pinned commit, and the built scripts in `dist/` are that upstream code plus a theme, so their licence is the upstream MIT licence, included in `LICENSE` for completeness.
+
+## Inspect designs offline
+
+    pwsh -NoProfile -File .\Get-Design.ps1
+    pwsh -NoProfile -File .\Get-Design.ps1 -Name pro-console
+
+The first command lists bundled designs as JSON. The second returns the
+exact colors and shared settings from one design file. Neither command
+downloads or runs WinUtil, needs administrator access, or changes settings.
+Use the existing browser or Windows previews to see how a design looks.
+
+</details>
+
+<details>
+<summary>Build, tests and automation</summary>
+
 ## Build it yourself
 
 Needs PowerShell 7 or Windows PowerShell, on Windows or any OS:
@@ -183,19 +235,5 @@ With no upstream source present, the build downloads the pinned WinUtil commit f
 
 - **Verified here (2026-10-25):** all 9 built scripts (8 designs + Original) pass a full PowerShell syntax parse; embedded theme values match each `design.json`; embedded window layout is well-formed; design-vs-original difference is confined to the theme block (byte-identical elsewhere).
 - **Field-verified (2026-10-25):** all nine variants — the eight designs plus Original — were launched on a real Windows PC with their one-line commands and opened in the right colours, fonts and sizes. The screenshots above are those runs.
-
-## Licence and credits
-
-MIT (see `LICENSE`). WinUtil itself is MIT-licensed by Chris Titus Tech and contributors; this repo's designs and build script are MIT by Sean Shaffer. Upstream code is **not** copied into this repo — the build fetches it at the pinned commit, and the built scripts in `dist/` are that upstream code plus a theme, so their licence is the upstream MIT licence, included in `LICENSE` for completeness.
-
-## Inspect designs offline
-
-    pwsh -NoProfile -File .\Get-Design.ps1
-    pwsh -NoProfile -File .\Get-Design.ps1 -Name pro-console
-
-The first command lists bundled designs as JSON. The second returns the
-exact colors and shared settings from one design file. Neither command
-downloads or runs WinUtil, needs administrator access, or changes settings.
-Use the existing browser or Windows previews to see how a design looks.
 
 </details>
