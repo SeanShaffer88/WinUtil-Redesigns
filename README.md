@@ -1,5 +1,12 @@
 # WinUtil Redesigns
 
+Try different looks for Chris Titus Tech’s WinUtil. The underlying Windows tools are still WinUtil’s.
+
+Preview the themes before running a launcher. The upstream Windows tool and its network requirements still apply.
+
+<details>
+<summary>Full guide and reference</summary>
+
 ## TL;DR
 
 WinUtil is a well-known Windows tool that installs programs, applies tweaks, fixes settings and controls updates. This repo gives it **new looks**. Each design has **its own one-line PowerShell command**: run the command, and WinUtil opens wearing that design instead of its default one. Underneath, it is exactly the same WinUtil — same programs, same tweaks, same everything. Only the colours, fonts and sizes change, using WinUtil's own built-in theme system, so a design cannot quietly change what the tool does to your PC.
@@ -190,3 +197,5 @@ The first command lists bundled designs as JSON. The second returns the
 exact colors and shared settings from one design file. Neither command
 downloads or runs WinUtil, needs administrator access, or changes settings.
 Use the existing browser or Windows previews to see how a design looks.
+
+</details>
